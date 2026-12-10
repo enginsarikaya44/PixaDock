@@ -1,6 +1,14 @@
-
 # Taskbar Dock
 
+<p align="center">
+  <img src="assets/logo.png" alt="Taskbar Dock logo" width="120">
+</p>
+
+<h1 align="center">Taskbar Dock</h1>
+
+<p align="center">
+  Windows için macOS Dock tarzından ilham alan modern uygulama başlatıcısı.
+</p>
 
 ---
 
@@ -33,6 +41,33 @@
 
 ### Kaynak koddan çalıştırma
 
+Depoyu bilgisayarınıza klonlayın:
+
+```bash
+git clone https://github.com/KULLANICI_ADI/REPO_ADI.git
+cd REPO_ADI
+```
+
+Sanal ortam oluşturup etkinleştirin (isteğe bağlı):
+
+```bash
+python -m venv .venv
+.venv\\Scripts\\activate
+```
+
+Bağımlılıkları yükleyin:
+
+```bash
+pip install -r requirements.txt
+```
+
+Uygulamayı başlatın (giriş dosyanız `main.py` ise):
+
+```bash
+python main.py
+```
+
+> Giriş dosyasının adı veya bağımlılık listesi farklıysa komutları projenize göre düzenleyin.
 
 ## 🔄 Güncellemeler
 
@@ -42,14 +77,23 @@ Otomatik güncelleme henüz uygulamada etkin değilse güncel sürümü Releases
 
 ## 🗺️ Yol Haritası
 
-- [ ] Yakında...
+- [ ] Dock arayüzünün ve simge davranışlarının geliştirilmesi
+- [ ] Uygulama ve kısayol ekleme/çıkarma seçenekleri
+- [ ] Görünüm ve konum ayarları
+- [ ] Windows başlangıcında otomatik çalıştırma seçeneği
+- [ ] GitHub Releases üzerinden sürüm kontrolü
+- [ ] Güvenli otomatik güncelleme ve yeniden başlatma akışı
 
 ## 🧰 Geliştirme
 
 Katkıda bulunmak veya hata bildirmek için GitHub deposundaki **Issues** ve **Pull requests** bölümlerini kullanabilirsiniz.
 
+## 📄 Lisans
+
+Bu proje için henüz lisans belirtilmemiştir. Bir lisans dosyası eklenene kadar kodun kullanım ve dağıtım koşullarını proje sahibinden öğrenin.
+
 ## 👤 Geliştirici
 
-**Geliştirici:** enginsarikaya44
+**Geliştirici:** KULLANICI_ADI
 
-**GitHub:** https://github.com/enginsarikaya44
+**GitHub:** https://github.com/KULLANICI_ADI
