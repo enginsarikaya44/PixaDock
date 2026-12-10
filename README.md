@@ -94,6 +94,6 @@ Bu proje için henüz lisans belirtilmemiştir. Bir lisans dosyası eklenene kad
 
 ## 👤 Geliştirici
 
-**Geliştirici:** KULLANICI_ADI
+**Geliştirici:** enginsarikaya44
 
-**GitHub:** https://github.com/KULLANICI_ADI
+**GitHub:** https://github.com/enginsarikaya44
