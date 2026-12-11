@@ -1,99 +1,135 @@
-# Taskbar Dock
+<p align="center"><img src="assets/pixadock-logo-acik-zemin.png" alt="PixaDock" width="420"></p>
 
-<p align="center">
-  <img src="assets/logo.png" alt="Taskbar Dock logo" width="120">
-</p>
+# PixaDock
 
-<h1 align="center">Taskbar Dock</h1>
+![PixaDock çubuğu](assets/screenshots/cubuk.png)
 
-<p align="center">
-  Windows için macOS Dock tarzından ilham alan modern uygulama başlatıcısı.
-</p>
+Windows için yüzen, taşınabilir bir görev çubuğu / dock (Python + PyQt6).
 
----
-
-## 📌 Hakkında
-
-**Taskbar Dock**, Windows masaüstüne macOS Dock deneyimini taşıma amacıyla geliştirilen bir masaüstü uygulamasıdır. Sık kullanılan uygulamalara ve araçlara tek bir dock üzerinden hızlıca erişmeyi hedefler.
-
-## ✨ Özellikler
-
-- macOS Dock görünümünden ilham alan arayüz
-- Masaüstünde uygulamalara hızlı erişim
-- Sık kullanılan uygulama ve kısayolları tek noktada toplama
-- Windows masaüstüyle uyumlu kullanım
-
-> Not: Bu README, projenin hedeflenen kullanımını tanımlar. Henüz tamamlanmamış özellikleri kullanıma hazır olarak göstermemek için özellik listesini kendi uygulamanın mevcut durumuna göre güncelle.
-
-## 🖥️ Sistem Gereksinimleri
-
-- Windows 10 veya Windows 11
-- Python 3.x (kaynak koddan çalıştırmak için)
-- Güncelleme kontrolü veya çevrimiçi özellikler için internet bağlantısı (etkinleştirildiğinde)
-
-## 🚀 Kurulum
-
-### Hazır uygulama (EXE)
-
-1. GitHub deposunun **Releases** bölümünü açın.
-2. En güncel sürümde yayımlanan Windows dosyasını indirin.
-3. İndirilen dosyayı çalıştırın.
-
-### Kaynak koddan çalıştırma
-
-Depoyu bilgisayarınıza klonlayın:
-
-```bash
-git clone https://github.com/KULLANICI_ADI/REPO_ADI.git
-cd REPO_ADI
+## Çalıştırma
+```
+pip install PyQt6
+python pixadock.py
 ```
 
-Sanal ortam oluşturup etkinleştirin (isteğe bağlı):
+## Ekran görüntüleri
+Görüntüler programın kendisinden, örnek verilerle alındı; Windows'ta yazı tipi ve dosya ikonları biraz farklı görünür.
 
-```bash
-python -m venv .venv
-.venv\\Scripts\\activate
+| | |
+|---|---|
+| ![Başlat menüsü](assets/screenshots/baslat-menusu.png) Başlat menüsü | ![Hızlı ayarlar](assets/screenshots/hizli-ayarlar.png) Hızlı ayarlar |
+| ![Hava durumu ve takvim](assets/screenshots/takvim-ve-hava-durumu.png) Hava durumu ve takvim | ![Görünüm ve ayarlar](assets/screenshots/gorunum-paneli.png) Görünüm ve ayarlar |
+| ![Açık tema](assets/screenshots/acik-tema.png) Açık tema | ![İngilizce arayüz](assets/screenshots/ingilizce-arayuz.png) İngilizce arayüz |
+
+Logo dosyaları `assets/` klasöründe: `pixadock-icon-1024.png` (ayrıca 512 ve 256), `pixadock-logo-acik-zemin.png`, `pixadock-logo-koyu-zemin.png`.
+
+## Klasör yapısı
+```
+pixadock.py           başlatıcı (python pixadock.py)
+pixadock/             tüm kod (aşağıdaki modül haritası)
+tests/                Qt gerektirmeyen testler
+build.bat             test + .exe + kurulum dosyası üretir
+installer.iss         Inno Setup betiği
+icon.ico              uygulama ikonu
 ```
 
-Bağımlılıkları yükleyin:
+## Modül haritası (`pixadock/`)
+| Modül | Ne yapar |
+|---|---|
+| `app.py` | Giriş noktası: tek kopya kilidi, hata günlüğü, `QApplication`, kabuğu başlatma |
+| `shell.py` | **Kabuk**: ayarlar, ortak pencereler, yoklayıcılar, hava durumu, tema/ölçek uygulaması, ekran başına çubuk yönetimi, yedekleme akışı |
+| `bar.py` | Çubuk penceresi (`Taskbar`, ekran başına bir örnek): yerleşim, ikonlar, menüler, zamanlayıcılar |
+| `appearance_panel.py` | Görünüm paneli: tema, ölçek, çoklu monitör, ayarları taşıma |
+| `startmenu.py` | Başlat menüsü (arama, sabitlenmişler, tüm uygulamalar, güç menüsü) |
+| `quick_panel.py` | Hızlı ayarlar: Wi-Fi, Bluetooth, Rahatsız Etmeyin, ses, çıkış cihazı, parlaklık |
+| `weather.py`, `calendar_popup.py`, `folder_popup.py`, `settings_panel.py` | Diğer pencereler |
+| `media.py` | Çalan medya ve pil/denetleyici yoklayıcıları (PowerShell) |
+| `widgets.py`, `resizing.py`, `qtbase.py` | Ortak arayüz parçaları |
+| `theme_core.py` | Tema çekirdeği: ayar doğrulama, renk paleti, QSS dönüştürme, ölçek hesabı — **Qt'siz** |
+| `theme.py` | Geçerli tema/ölçek durumu, `ss()` (stili temaya çevirip uygular), `px()` — **Qt'siz** |
+| `themefx.py`, `blur.py` | Panel boyama, yuvarlak maske, stilleri yeniden uygulama; Akrilik/Mica (`blur.py` Qt'siz) |
+| `backup.py` | Ayarları dışa/içe aktarma (zip paketi, yol belirteçleri, doğrulama) — **Qt'siz** |
+| `icons.py`, `icons_win.py` | Vektör ikonlar; Windows dosya/Mağaza/kısayol ikonları |
+| `lnk.py`, `shortcuts.py` | `.lnk` çözümleyici (hedef, argüman, çalışma klasörü, ikon) ve kısayol kayıtları — **Qt'siz** |
+| `sysctl.py` | Ses (Core Audio/COM), Wi-Fi (WLAN), Rahatsız Etmeyin, parlaklık, radyolar — **Qt'siz** |
+| `power.py` | Pil ve gamepad pil bilgisi — **Qt'siz** |
+| `updater.py` | Güncelleme denetimi/indirme mantığı — **Qt'siz** |
+| `update_ui.py` | Güncelleme arayüzü (sorma, indirme penceresi, kurulumu başlatma) |
+| `config.py`, `paths.py`, `winapi.py`, `autostart.py`, `util.py`, `version.py` | Sabitler, veri klasörü yolları ve eski addan taşıma, Win32 yardımcıları, Windows ile başlat, günlük, sürüm |
+| `i18n.py`, `i18n_en.py` | Arayüz dili: `tr("…")` ve İngilizce sözlük — **Qt'siz** |
 
-```bash
-pip install -r requirements.txt
+Bağımlılıklar tek yönlüdür (döngü yok): `config/winapi/util/theme_core` → `sysctl/power/lnk/updater/backup/theme` → `icons*/themefx` → `widgets` → paneller → `bar` → `shell` → `app`.
+Açılır pencereler çubuğa değil `Shell`'e bağlanır (`self.bar` aslında kabuktur); her çubuk kendi ekranının arayüzünden sorumludur.
+Modül eklerken bu sırayı koru; "Qt'siz" modüllere `PyQt6` içe aktarma ekleme (testler Qt olmadan çalışsın).
+
+## Görünüm ve ayarlar (çubuğa sağ tık → *Görünüm ve tema…*)
+- **Tema:** Koyu / Açık / Sistemle aynı; vurgu rengi (8 hazır renk, *Özel…*, *Windows vurgu rengini kullan*); saydamlık (%35-100); arka plan efekti (*Yok / Akrilik / Mica*).
+  Arayüz koyu tema renkleriyle yazılmıştır; `theme_core.themed_qss` bu renkleri seçili temaya çevirir. Varsayılan ayarlarda dönüşüm birebir özdeştir (görünüm değişmez).
+  Renkli karolar üzerindeki beyaz glifler ve anlamsal renkler (yeşil/sarı/kırmızı pil rengi) açık temada da korunur.
+  Akrilik/Mica, Windows'un belgelenmemiş/yeni API'lerine dayanır ve sürüme göre değişir (Mica için Windows 11 22H2+; yoksa Akrilik, o da yoksa efekt uygulanmaz). Görünmüyorsa *Yok* seç.
+  Windows 11'in kendi pencere köşesi/kenarlığı kapatılır ve efekt bir kez kullanıldıysa yuvarlak maske korunur (köşelerde iz kalmasın).
+  Efekt açıkken zemin biraz saydamlaşır ama okunabilirlik için bir taban vardır (efekt çalışmazsa arkadaki masaüstü yazıyı bastırmasın).
+- **Ölçek:** %70-200. Çubuk, ikonlar, ayraçlar, yazılar, pil ve çalan medya birlikte ölçeklenir (açılır pencereler ölçeklenmez).
+- **Çoklu monitör:** *Her ekranda ayrı çubuk*. Her ekranın çubuğunun konumu, yapışması, otomatik gizlemesi ve alan ayırması ayrı tutulur; simge sırası, kısayollar, tema ve ölçek ortaktır.
+  Monitör takılıp çıkarılınca çubuklar otomatik eklenip kaldırılır. Tek ekranda seçenek pasiftir.
+- **Ayarları taşı:** *Dışa aktar* tek bir `.zip` yazar: ayarlar (kısayollar, simge sırası/gizlenenler, Başlat sabitlemeleri, tema, ölçek, hava durumu konumu, güncelleme kaynağı…),
+  kısayol kopyaları ve kullanım sayaçları. Pencere konumları (x, y, ekran başına ayarlar) bilgisayara özgü olduğu için dahil edilmez.
+  Kullanıcı/AppData yolları `{USERPROFILE}`/`{APPDATA}`/`{SHORTCUTS}` belirteçlerine çevrilir, içe aktarırken bu bilgisayarın yollarıyla doldurulur.
+  *İçe aktar* paketi doğrular (güvenli olmayan zip yolları, boyut sınırları, her ayarın türü), önce mevcut ayarların yedeğini `%APPDATA%\PixaDock\backups` altına alır (son 10 yedek saklanır),
+  sonra uygular ve hedefi bu bilgisayarda bulunamayan kısayolları listeler. Pakette olmayan ayarlar varsayılana döner (tam kopya).
+
+## Dil (Görünüm ve tema → *Dil*)
+Türkçe ve İngilizce. Metinler kodda Türkçe yazılır ve `tr("…")` ile sarılır; `i18n_en.py` İngilizce karşılıklarını tutar.
+Aynı Türkçe kelimenin farklı anlamları `"metin||bağlam"` anahtarıyla ayrılır (ör. `"Kapat||güç"` = *Shut down*, `"Kapat"` = *Close*).
+Dil, program açılırken okunur; değiştirince program yeniden başlatmayı önerir. Eksik çeviri programı bozmaz (Türkçe görünür);
+`tests/test_i18n.py` her anahtarın çevrildiğini, yer tutucuların ve kenar boşluklarının eşleştiğini denetler.
+Yeni bir metin eklerken `tr("…")` ile sar ve `i18n_en.py`'ye karşılığını ekle.
+
+## Çalışma alanını ayırma (isteğe bağlı)
+Varsayılan olarak kapalı. Görünüm panelinden ya da sağ tık menüsünden açılır; yalnızca çubuk ekranın üstüne/altına yapışıkken ve
+otomatik gizleme kapalıyken etkilidir, o kenarda ekran genişliğinde bir şerit ayrılır (maksimize pencereler çubuğun altına girmez).
+
+## Eski adından (Taskbar Dock) geçiş
+- Ayar klasörü `%APPDATA%\TaskbarDock` ilk açılışta `%APPDATA%\PixaDock`'a kopyalanır, ayarlardaki eski yollar yeniye çevrilir; eski klasör yedek olarak kalır.
+- "Windows ile başlat" kaydı yeni ada taşınır. Eski adla dışa aktarılmış ayar paketleri de içe aktarılabilir.
+- Kurulum dosyası eski kurulumun üzerine yükseltme yapar (aynı AppId), eski `TaskbarDock.exe` ve kısayollarını siler.
+
+## Kısayol ekleme davranışı
+Çubuğa veya Başlat menüsüne bir `.lnk` (ör. masaüstünden) eklenince kayıt kısayol dosyasına değil **gerçek hedefine** (ör. uygulamanın `.exe`'si) bağlanır;
+kısayoldaki argümanlar, çalışma klasörü ve özel ikon da kaydedilir. Böylece masaüstündeki kısayolu silsen de çubuktaki çalışır.
+Hedef çözülemezse (Mağaza uygulaması, erişilemeyen ağ yolu) kısayolun bir kopyası `%APPDATA%\PixaDock\shortcuts` altına alınır (kaynak koddan çalışırken program klasörü).
+Eski sürümlerde `.lnk` yoluyla eklenmiş kayıtlar program açılışında otomatik olarak gerçek hedefe taşınır (kısayol dosyası hâlâ duruyorsa).
+Yükleyicilerin yönettiği Başlat menüsü kısayollarına dokunulmaz.
+
+## Testler
 ```
-
-Uygulamayı başlatın (giriş dosyanız `main.py` ise):
-
-```bash
-python main.py
+python -m unittest discover -s tests -t .
 ```
+Gerçek bir yerel HTTP sunucusuna karşı güncelleyiciyi, sentetik `.lnk` dosyalarını, radyo betiği ayrıştırmayı ve gamepad pil birleştirmesini sınar.
+Windows'a özgü API'ler (ses, ekran parlaklığı, Wi-Fi) yalnızca gerçek Windows'ta denenebilir.
 
-> Giriş dosyasının adı veya bağımlılık listesi farklıysa komutları projenize göre düzenleyin.
+## `.exe` ve kurulum dosyası
+1. Python 3.10+ ve (kurulum dosyası için) [Inno Setup 6](https://jrsoftware.org/isdl.php) kur.
+2. `build.bat` çalıştır → `dist\PixaDock\PixaDock.exe` ve `installer_output\PixaDock-Setup.exe`.
 
-## 🔄 Güncellemeler
+`.exe` sürümü ayarları `%APPDATA%\PixaDock` altında tutar (`pixadock_config.json`, `usage.json`, `error.log`).
+İmzasız programlarda Windows SmartScreen uyarı gösterebilir ("Ek bilgi → Yine de çalıştır").
 
-Yeni sürümler GitHub **Releases** sayfasında yayımlanabilir. Otomatik güncelleme mekanizması projeye eklendiğinde uygulama yeni sürümü kontrol edip kullanıcıya sunabilir.
+## Otomatik güncelleme
+Çubuğa sağ tık → **Güncelleme**: *Şimdi denetle*, *Otomatik denetle (günde bir)*, *Güncelleme kaynağı…*.
+Program açıldıktan 8 saniye sonra ve sonra günde bir kez denetler; yeni sürümde sorar: **İndir ve kur / Sürüm sayfasını aç / Bu sürümü atla / Sonra**.
+"İndir ve kur" yalnızca `.exe` sürümünde çalışır: kurulum dosyasını indirir, SHA-256'yı doğrular, sessiz kurulumu başlatır ve programı yeniler.
+Kaynak koddan çalışırken yalnızca sürüm sayfasını açar.
 
-Otomatik güncelleme henüz uygulamada etkin değilse güncel sürümü Releases bölümünden manuel olarak indirin.
+**Yeni sürüm yayımlama (GitHub):**
+1. `pixadock/version.py` içindeki `__version__` değerini artır (ör. `1.2.0`), `build.bat` çalıştır.
+2. GitHub'da `v1.2.0` etiketiyle bir **Release** oluştur, `PixaDock-Setup.exe` dosyasını ekle (adında "Setup" geçmeli). GitHub dosya özetini (SHA-256) kendisi üretir ve program bunu doğrular.
+3. Programda kaynak olarak `kullanici/depo` gir — ya da `pixadock/config.py` içindeki `UPDATE_SOURCE` değerini doldurup derle, böylece kullanıcılar bir şey ayarlamadan denetler.
 
-## 🗺️ Yol Haritası
+**Kendi sunucun:** Kaynak olarak `https://.../latest.json` ver:
+```json
+{"version": "1.2.0", "url": "https://.../PixaDock-Setup.exe", "notes": "Yenilikler", "page": "https://.../notlar", "sha256": "<hex>", "size": 12345678}
+```
+`sha256` yoksa program, dosyanın doğrulanamadığını söyleyip kurmadan önce onay ister.
 
-- [ ] Dock arayüzünün ve simge davranışlarının geliştirilmesi
-- [ ] Uygulama ve kısayol ekleme/çıkarma seçenekleri
-- [ ] Görünüm ve konum ayarları
-- [ ] Windows başlangıcında otomatik çalıştırma seçeneği
-- [ ] GitHub Releases üzerinden sürüm kontrolü
-- [ ] Güvenli otomatik güncelleme ve yeniden başlatma akışı
-
-## 🧰 Geliştirme
-
-Katkıda bulunmak veya hata bildirmek için GitHub deposundaki **Issues** ve **Pull requests** bölümlerini kullanabilirsiniz.
-
-## 📄 Lisans
-
-Bu proje için henüz lisans belirtilmemiştir. Bir lisans dosyası eklenene kadar kodun kullanım ve dağıtım koşullarını proje sahibinden öğrenin.
-
-## 👤 Geliştirici
-
-**Geliştirici:** enginsarikaya44
-
-**GitHub:** https://github.com/enginsarikaya44
+Güvenlik: yalnızca `https`; indirme adresi GitHub ya da bildirimin geldiği sunucu olmalı, yönlendirmeler de aynı kuralla denetlenir. Özet doğrulaması indirme bozulmasına ve yanlış dosyaya karşı korur, ama yayın hesabı ele geçirilirse korumaz — gerçek koruma için kurulum dosyasını kod imzalama sertifikasıyla imzala. Özel (private) depolar desteklenmez.
