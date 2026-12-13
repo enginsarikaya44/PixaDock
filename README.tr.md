@@ -10,7 +10,7 @@ PixaDock, Windows için ekranın istediğin yerine taşıyabildiğin, yüzen bir
 
 ## Özellikler
 
-Çubuğun çoğu ayarı sağ tık menüsünden ve **Görünüm ve tema…** panelinden yönetilir.
+Çubuğun çoğu ayarı sağ tık menüsünden, **Çubuk ayarları** panelinden (simgeler, bilgi alanları, davranış) ve **Görünüm ve tema…** panelinden yönetilir.
 
 | Alan | Ne yapar |
 |---|---|
@@ -19,6 +19,12 @@ PixaDock, Windows için ekranın istediğin yerine taşıyabildiğin, yüzen bir
 | Başlat menüsü | Arama, sabitlenmiş uygulamalar, tüm uygulamalar, güç menüsü. Kenar ve köşelerden yeniden boyutlandırılır. |
 | Hızlı ayarlar | Wi-Fi ve Bluetooth'u açıp kapatma, ağ adı ve sinyal, ses seviyesi ve çıkış cihazı, parlaklık, Rahatsız Etmeyin. |
 | Bilgi alanları | Hava durumu (şehir aramalı), saat ve takvim, pil, gamepad pili, çalan medya, AI kullanım sayaçları. |
+| Sistem göstergesi | Çubukta CPU ve RAM; tıklayınca işlemci, bellek ve ağ hızının son 60 saniyelik grafikleri. |
+| Zamanlayıcı | Geri sayım, Pomodoro ve kronometre. Simgede kalan dakika görünür; süre dolunca sesli uyarı. |
+| Hesap makinesi | Basit yerleşik hesap makinesi: tuş takımı ya da klavye, yüzde, parantez, sonuca tıklayınca kopyalama. |
+| Ekran görüntüsü | Tıklayınca bölge seçilir (panoya kopyalanır); sağ tıkla tüm ekran PNG olarak kaydedilir. |
+| Oyun ve tam ekran | Oyun ya da video tam ekrandayken çubuk gizlenir; oyun modu arka plan yoklamalarını duraklatır. |
+| Animasyonlar | Simgeler üzerine gelince büyür, tıklayınca zıplar; kapatılabilir. |
 | Görünüm | Koyu/açık/sistem teması, vurgu rengi, saydamlık, Akrilik/Mica efekti, %70–200 ölçek. |
 | Ekranlar | İsteğe bağlı olarak her ekranda ayrı çubuk; konum ve yapışma ekran başına tutulur. |
 | Çalışma alanı | İsteğe bağlı (varsayılan kapalı): yapışık çubuğun kenarında şerit ayrılır, maksimize pencereler altına girmez. |
@@ -35,6 +41,7 @@ Görüntüler programın kendisinden, örnek verilerle alındı. Windows'ta yaz�
 | ![Başlat menüsü](assets/screenshots/baslat-menusu.png) Başlat menüsü | ![Hızlı ayarlar](assets/screenshots/hizli-ayarlar.png) Hızlı ayarlar |
 | ![Hava durumu ve takvim](assets/screenshots/takvim-ve-hava-durumu.png) Hava durumu ve takvim | ![Görünüm ve ayarlar](assets/screenshots/gorunum-paneli.png) Görünüm ve ayarlar |
 | ![Açık tema](assets/screenshots/acik-tema.png) Açık tema | ![İngilizce arayüz](assets/screenshots/ingilizce-arayuz.png) İngilizce arayüz |
+| ![Zamanlayıcı, hesap makinesi ve sistem göstergesi](assets/screenshots/araclar.png) Zamanlayıcı, hesap makinesi ve sistem göstergesi | |
 
 ## Tanıtım videosu
 

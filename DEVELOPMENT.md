@@ -22,6 +22,12 @@ icon.ico              uygulama ikonu
 | `startmenu.py` | Başlat menüsü (arama, sabitlenmişler, tüm uygulamalar, güç menüsü) |
 | `quick_panel.py` | Hızlı ayarlar: Wi-Fi, Bluetooth, Rahatsız Etmeyin, ses, çıkış cihazı, parlaklık |
 | `weather.py`, `calendar_popup.py`, `folder_popup.py`, `settings_panel.py` | Diğer pencereler |
+| `panelbase.py` | Çubuğa bağlı açılır paneller için ortak taban (konum, odak kaybında kapanma, Esc) |
+| `timer_popup.py`, `calc_popup.py`, `sys_popup.py` | Zamanlayıcı (geri sayım, Pomodoro, kronometre), hesap makinesi, sistem göstergesi ayrıntı penceresi |
+| `timers.py`, `calc.py` | Zamanlayıcı durumu ve güvenli ifade değerlendirme (`eval` yok, ast ile) — **Qt'siz** |
+| `sysmon.py` | CPU (GetSystemTimes), bellek (GlobalMemoryStatusEx), ağ hızı (GetIfTable) ve 60 saniyelik geçmiş — **Qt'siz** |
+| `fullscreen.py` | Tam ekran / oyun algılama (ön plan penceresi monitörü kaplıyor mu, D3D tam ekran, sunum modu) — **Qt'siz** |
+| `screenshot.py` | Ekran görüntüsü klasörü ve dosya adları; bölge seçimi Windows Ekran Alıntısı ile — **Qt'siz** |
 | `media.py` | Çalan medya ve pil/denetleyici yoklayıcıları (PowerShell) |
 | `widgets.py`, `resizing.py`, `qtbase.py` | Ortak arayüz parçaları |
 | `theme_core.py` | Tema çekirdeği: ayar doğrulama, renk paleti, QSS dönüştürme, ölçek hesabı — **Qt'siz** |
@@ -40,6 +46,13 @@ icon.ico              uygulama ikonu
 Bağımlılıklar tek yönlüdür (döngü yok): `config/winapi/util/theme_core` → `sysctl/power/lnk/updater/backup/theme` → `icons*/themefx` → `widgets` → paneller → `bar` → `shell` → `app`.
 Açılır pencereler çubuğa değil `Shell`'e bağlanır (`self.bar` aslında kabuktur); her çubuk kendi ekranının arayüzünden sorumludur.
 Modül eklerken bu sırayı koru; "Qt'siz" modüllere `PyQt6` içe aktarma ekleme (testler Qt olmadan çalışsın).
+
+## Araçlar ve davranış (1.4)
+- **Zamanlayıcı:** geri sayım (hazır süreler ya da `12`, `1,5`, `2:30` gibi özel süre), Pomodoro (çalışma/kısa/uzun mola ve tur sayısı ayarlanır, aşamalar kendiliğinden geçer), kronometre. Çalışırken simgede kalan dakika rozeti ve ilerleme halkası görünür; süre dolunca Windows uyarı sesi çalar ve panel odağı çalmadan açılır (tam ekran bir uygulama varsa yalnızca ses).
+- **Hesap makinesi:** tuş takımı ya da klavye; `+ − × ÷ ^ %`, parantez, `√`, `sin/cos/tan` (derece), `log`, `ln`. Ondalık için virgül ya da nokta. Sonuca tıklayınca panoya kopyalanır; son 3 işlem görünür.
+- **Ekran görüntüsü:** tıklayınca Windows Ekran Alıntısı ile bölge seçilir (panoya kopyalanır). Sağ tık: çubuğun bulunduğu ekranın görüntüsünü `Resimler\Screenshots` klasörüne PNG olarak kaydet (aynı anda panoya da kopyalanır), klasörü aç.
+- **Sistem göstergesi:** çubukta CPU ve RAM doluluğu; tıklayınca CPU, bellek ve ağ (indirme/yükleme) için son 60 saniyenin grafikleri. Yalnızca görünürken saniyede bir örnekler.
+- **Davranış** (*Çubuk ayarları* paneli): *Simge animasyonları* (üzerine gelince büyüme, tıklayınca zıplama), *Tam ekranda çubuğu gizle* (yalnızca tam ekran uygulamanın bulunduğu ekrandaki çubuk), *Oyun modu* (tam ekranda çalan medya, gamepad pili ve sistem göstergesi yoklamalarını duraklatır). Üçü de varsayılan açık; ayar taşıma paketine dahildir.
 
 ## Görünüm ve ayarlar (çubuğa sağ tık → *Görünüm ve tema…*)
 - **Tema:** Koyu / Açık / Sistemle aynı; vurgu rengi (8 hazır renk, *Özel…*, *Windows vurgu rengini kullan*); saydamlık (%35-100); arka plan efekti (*Yok / Akrilik / Mica*).
